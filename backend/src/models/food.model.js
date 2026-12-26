@@ -14,7 +14,7 @@ const foodSchema = new mongoose.Schema({
     },
     foodpartner:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"foodpartner"
+        ref:"foodPartner"
     }
 });
 

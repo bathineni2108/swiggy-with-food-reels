@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import foodPartnerModel from "../models/foodpartner.model.js";
+import userModel from "../models/user.model.js";
 
 async function authfoodPartnerMiddleware(req, res, next) {
     const token = req.cookies.token;

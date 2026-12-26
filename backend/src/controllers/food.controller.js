@@ -34,10 +34,23 @@ async function addFood(req, res) {
 
 async function listFood(req, res) {
     try {
-        const food = await foodModel.find();
+        const food = await foodModel.find().sort({ _id: -1 }).populate("foodpartner", "name email");
         res.status(200).json({ success: true, food });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
     }
 }
-export { addFood,listFood };
+
+async function listPartnerFood(req, res) {
+    try {
+        const food = await foodModel
+            .find({ foodpartner: req.foodPartner._id })
+            .sort({ _id: -1 })
+            .populate("foodpartner", "name email");
+        res.status(200).json({ success: true, food });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+}
+
+export { addFood, listFood, listPartnerFood };
